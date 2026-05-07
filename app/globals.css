@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #000000;
+  --color-brand-white: #FFFFFF;
+  --color-brand-ink: #0a0a0a;
+  --color-brand-ash: #666666;
+  --color-brand-fog: #f2f2f2;
+  --color-brand-border: #1a1a1a;
+  --color-brand-accent: #c8ff00;
+
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  --c-black: #000000;
+  --c-white: #FFFFFF;
+  --c-ink: #0a0a0a;
+  --c-ash: #666666;
+  --c-fog: #f2f2f2;
+  --c-border: #1a1a1a;
+  --c-accent: #c8ff00;
+  
+  --f-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  
+  --t-fast: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-smooth: 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --t-slow: 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  --t-exit: 400ms cubic-bezier(0.7, 0, 1, 1);
+  
+  --space-xs: clamp(4px, 0.5vw, 8px);
+  --space-sm: clamp(8px, 1vw, 16px);
+  --space-md: clamp(16px, 2vw, 32px);
+  --space-lg: clamp(32px, 5vw, 64px);
+  --space-xl: clamp(64px, 10vw, 160px);
+  --space-2xl: clamp(120px, 15vw, 240px);
+}
+
+/* ═══ BASE LAYER ═══ */
+@layer base {
+  * {
+    cursor: none !important;
+  }
+
+  html {
+    background: #000;
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: var(--f-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: #000;
+  }
+
+  /* Film Grain Overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 10000;
+    animation: grain 8s steps(10) infinite;
+  }
+
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -10%); }
+    20% { transform: translate(-15%, 5%); }
+    30% { transform: translate(7%, -25%); }
+    40% { transform: translate(-5%, 25%); }
+    50% { transform: translate(-15%, 10%); }
+    60% { transform: translate(15%, 0%); }
+    70% { transform: translate(0%, 15%); }
+    80% { transform: translate(3%, 35%); }
+    90% { transform: translate(-10%, 10%); }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-scrolling iframe { pointer-events: none; }
+}
+
+/* ═══ COMPONENT LAYER ═══ */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-white text-black px-10 py-5 uppercase text-[11px] font-bold tracking-[0.25em] transition-all relative overflow-hidden;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--c-accent);
+      transform: translateY(101%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    &:hover::before {
+      transform: translateY(0);
+    }
+    & span { position: relative; z-index: 1; }
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border text-white px-10 py-5 uppercase text-[11px] font-bold tracking-[0.25em] transition-all relative overflow-hidden;
+    border-color: rgba(255,255,255,0.2);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      transform: translateY(101%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    &:hover { color: #000; border-color: white; }
+    &:hover::before { transform: translateY(0); }
+    & span { position: relative; z-index: 1; }
+  }
+
+  .btn-ghost-white {
+    @apply inline-flex items-center justify-center border border-white/20 text-white px-10 py-5 uppercase text-[11px] font-bold tracking-[0.25em] transition-all relative overflow-hidden;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      transform: translateY(101%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    &:hover { color: #000; border-color: white; }
+    &:hover::before { transform: translateY(0); }
+    & span { position: relative; z-index: 1; }
+  }
+
+  /* Magnetic button wrapper */
+  .magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Text reveal animation */
+  .text-reveal {
+    overflow: hidden;
+    display: inline-block;
+  }
+  .text-reveal > * {
+    display: inline-block;
+    transform: translateY(120%);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .text-reveal.revealed > * {
+    transform: translateY(0);
+  }
+
+  /* Horizontal rule with gradient */
+  .hr-gradient {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    border: none;
+  }
+
+  /* Section padding */
+  .section-pad {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+}
+
+/* ═══ UTILITIES ═══ */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Preloader overlay */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Smooth image reveal */
+.img-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-reveal.revealed {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* Parallax container */
+.parallax-container {
+  overflow: hidden;
+  position: relative;
+}
+
+/* WebGL canvas container */
+.webgl-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
